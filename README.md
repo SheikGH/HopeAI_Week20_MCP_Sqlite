@@ -16,7 +16,7 @@ The main application is a command-line SQLite assistant. It uses **Model Context
 | [sqlite_mcp_langchain_gemini/README.md](sqlite_mcp_langchain_gemini/README.md) | Full project README: setup, run steps, schema, and notes |
 | [sqlite_mcp_langchain_gemini/sqlite_mcp.py](sqlite_mcp_langchain_gemini/sqlite_mcp.py) | CLI assistant: loads Gemini, starts the MCP SQLite server, and answers queries |
 | [sqlite_mcp_langchain_gemini/database.db](sqlite_mcp_langchain_gemini/database.db) | Sample SQLite database (`users`, `inventory`, `vendors`) |
-| [sqlite_mcp_langchain_gemini/.env.example](sqlite_mcp_langchain_gemini/.env.example) | Template for `GOOGLE_API_KEY` (safe to commit) |
+| [sqlite_mcp_langchain_gemini/.env.example](sqlite_mcp_langchain_gemini/.env.example) | Template for `GOOGLE_API_KEY` and `MCP_SQLITE_DIR` (safe to commit) |
 | [sqlite_mcp_langchain_gemini/pyproject.toml](sqlite_mcp_langchain_gemini/pyproject.toml) | Project metadata and pinned dependencies |
 | [sqlite_mcp_langchain_gemini/uv.lock](sqlite_mcp_langchain_gemini/uv.lock) | Locked dependency versions |
 
@@ -38,17 +38,11 @@ Full setup lives in the [project README](sqlite_mcp_langchain_gemini/README.md).
 cd sqlite_mcp_langchain_gemini
 python -m uv sync
 copy .env.example .env
-# Edit .env and set GOOGLE_API_KEY to a real Gemini key
+# Edit .env and set GOOGLE_API_KEY and MCP_SQLITE_DIR
 .\.venv\Scripts\python.exe sqlite_mcp.py
 ```
 
-Before the first run, confirm that `sqlite_mcp.py` points at:
-
-- your local `.env` file
-- the cloned MCP SQLite server folder (`servers-archived/src/sqlite`)
-- `database.db`
-
-Those paths are currently machine-specific.
+`sqlite_mcp.py` loads `.env` and `database.db` from the project folder. Set `MCP_SQLITE_DIR` in `.env` to your local `servers-archived/src/sqlite` folder.
 
 ## Security
 

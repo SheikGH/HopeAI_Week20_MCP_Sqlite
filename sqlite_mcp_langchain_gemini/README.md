@@ -70,10 +70,10 @@ Compatibility notes:
 ### 1. Open this project folder
 
 ```powershell
-cd E:\Study\Study2026\AI\HopeAI\Workspace\Week20_MCP\1.mcp-sqlite-langchain-gemini\sqlite_mcp_langchain_gemini
+cd sqlite_mcp_langchain_gemini
 ```
 
-If you cloned from GitHub, use the clone path instead.
+If you cloned from GitHub, open the cloned project folder instead.
 
 ### 2. Create the virtual environment
 
@@ -83,7 +83,7 @@ python -m uv sync
 
 This reads `pyproject.toml` and `uv.lock` and creates `.venv`.
 
-### 3. Add the Gemini API key
+### 3. Add the Gemini API key and MCP server path
 
 Copy the example file and edit `.env`:
 
@@ -91,10 +91,11 @@ Copy the example file and edit `.env`:
 copy .env.example .env
 ```
 
-`.env` should contain only your real key:
+`.env` should contain your real key and the local MCP SQLite server folder:
 
 ```text
 GOOGLE_API_KEY=your_google_gemini_api_key_here
+MCP_SQLITE_DIR=path/to/servers-archived/src/sqlite
 ```
 
 Never commit `.env`. Git ignores it.
@@ -107,23 +108,13 @@ The assistant starts the archived SQLite MCP server:
 git clone https://github.com/modelcontextprotocol/servers-archived
 ```
 
-The current `sqlite_mcp.py` expects that server at:
+Set `MCP_SQLITE_DIR` in `.env` to the cloned server folder:
 
 ```text
-D:/Servers/MCP/servers-archived/src/sqlite
+MCP_SQLITE_DIR=path/to/servers-archived/src/sqlite
 ```
 
-If your clone lives somewhere else, that directory path in `sqlite_mcp.py` must match your machine before you run the app.
-
-### 5. Confirm local paths in `sqlite_mcp.py`
-
-This local copy currently uses absolute paths for:
-
-- `.env`
-- the MCP server directory
-- `database.db`
-
-After a clone, those paths need to match the new machine.
+`sqlite_mcp.py` loads `.env` and `database.db` from the project folder. Only `MCP_SQLITE_DIR` is machine-specific, and it stays in `.env`.
 
 ## Run
 
@@ -155,8 +146,8 @@ sqlite_mcp_langchain_gemini/
   pyproject.toml         Dependencies and project metadata
   uv.lock                Locked dependency versions
   .python-version        Python 3.15
-  .env.example           API key template (commit this)
-  .env                   Real API key (do not commit)
+  .env.example           API key and MCP path template (commit this)
+  .env                   Real API key and local MCP path (do not commit)
   src/
     sqlite_mcp_langchain_gemini/
       __init__.py        Package stub from uv init
@@ -167,10 +158,11 @@ sqlite_mcp_langchain_gemini/
 | Symptom | What to check |
 | --- | --- |
 | `KeyError: 'GOOGLE_API_KEY'` | `.env` exists and contains `GOOGLE_API_KEY=...` with no extra quotes required |
+| `MCP_SQLITE_DIR is not set` | Add `MCP_SQLITE_DIR=path/to/servers-archived/src/sqlite` to `.env` |
 | `No module named dotenv` | Install `python-dotenv` in the project venv |
 | `uv` is not found | Install uv, or keep Python `Scripts` on `PATH` |
-| MCP server fails to start | Clone `servers-archived` and confirm the `--directory` path in `sqlite_mcp.py` |
-| Database not found | Confirm the `--db-path` value points at `database.db` |
+| MCP server fails to start | Clone `servers-archived` and confirm `MCP_SQLITE_DIR` in `.env` |
+| Database not found | Confirm `database.db` is in the project folder |
 | Import errors after install | Recreate the venv with `python -m uv sync` and keep the pinned versions above |
 
 ## Security
