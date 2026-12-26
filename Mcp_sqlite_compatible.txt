@@ -1,0 +1,20 @@
+Step1: pip install uv  / python -m pip install uv
+
+Step2:Setting Up the Project Directory
+
+Step3:
+uv init sqlite_mcp_langchain_gemini
+cd sqlite_mcp_langchain_gemini
+
+Step4:
+python -m uv add mcp==1.30.0 langchain==1.0.5 langchain-mcp-adapters==0.1.12 langgraph==1.0.2 langgraph-prebuilt==1.0.2 langchain-google-genai==4.6.1 python-dotenv
+
+Step5:
+
+git clone https://github.com/modelcontextprotocol/servers-archived
+
+Notes:
+- Keep mcp on 1.x. mcp==1.21.0 fails with pydantic 2.14+, and mcp 2.x breaks langchain-mcp-adapters==0.1.12.
+- Pin langgraph-prebuilt==1.0.2 with langgraph==1.0.2. A newer langgraph-prebuilt causes ImportError.
+- Use langchain-google-genai==4.6.1 with model gemini-3.8-flash so Gemini tool calls keep thought signatures.
+- python-dotenv is required because sqlite_mcp.py loads GOOGLE_API_KEY from .env.

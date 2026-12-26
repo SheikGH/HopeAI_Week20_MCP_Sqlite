@@ -1,0 +1,16 @@
+Step1: pip install uv  / python -m pip install uv
+
+Step2:Setting Up the Project Directory
+
+Step3:
+uv init sqlite_mcp_langchain_gemini
+cd sqlite_mcp_langchain_gemini
+
+Step4:
+python -m uv add mcp==1.21.0 langchain==1.0.5 langchain-mcp-adapters==0.1.12 langgraph==1.0.2 langchain-google-genai==3.0.1
+python -m uv add mcp==1.30.0 langchain==1.0.5 langchain-mcp-adapters==0.1.12 langgraph==1.0.2 langgraph-prebuilt==1.0.2 langchain-google-genai==4.6.1 python-dotenv
+
+Step5:
+
+git clone https://github.com/modelcontextprotocol/servers-archived
+

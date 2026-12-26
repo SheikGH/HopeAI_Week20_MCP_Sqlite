@@ -1,0 +1,71 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+**/secrets/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python bytecode and packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+*.egg
+pip-wheel-metadata/
+
+# uv / pip caches
+.uv/
+.cache/
+pip-log.txt
+
+# Test and type-check caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Logs and temp files
+*.log
+*.tmp
+*.temp
+*.bak
+
+# Cursor / local agent files
+.cursor/
+
+# Local run notes and helper scripts
+sqlite_mcp_langchain_gemini/docs/
